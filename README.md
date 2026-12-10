@@ -1,75 +1,42 @@
-## 📌 Project Management System (PMS)
+# Agile Project Management — Angular
 
-### 🚀 Overview
-The Project Management System (PMS) is a robust web application designed to streamline project tracking, team collaboration, and task management. Built using Angular, it offers a modern and intuitive interface for managing projects efficiently.
+A project and task management front end in Angular 16, built around role-based access: managers create projects and assign tasks, employees see and move their own.
 
----
+**Live demo:** https://agile-project-management.vercel.app
+**API:** Upskilling Egypt API (`https://upskilling-egypt.com:3003/api/v1`)
 
-### 🎯 Features
-✅ **User Authentication** – Secure login, role-based access, and user management.  
-✅ **Project Management** – Create, update, and track projects with detailed progress.  
-✅ **Task Assignment** – Assign tasks to team members and monitor deadlines.  
-✅ **Collaboration Tools** – Commenting, notifications, and team communication.  
-✅ **Dashboard & Analytics** – Visual insights into project progress and performance.  
-✅ **Responsive Design** – Optimized for mobile and desktop use.  
+## Features
 
----
+- **Auth** — login, register, forgot and reset password; JWT in an HTTP interceptor with route guards per area.
+- **Role-based access control** — separate manager and employee navigation and permissions, driven by the role in the token.
+- **Projects** — list, create, edit and delete with pagination and search.
+- **Tasks** — list, create, edit and delete, filter by title, status and user, with a task detail dialog.
+- **Dashboard** — counts of tasks by state and charts (Chart.js) for the workload.
+- **Users** — manager can add, edit and remove team members.
+- **UX** — Angular Material, ng-bootstrap, toast notifications, spinners, image cropping for avatars, and a responsive layout.
 
-### 🛠️ Tech Stack
-- **Frontend:** Angular, TypeScript, SCSS  
-- **State Management:** RxJS  
-- **UI Framework:** Angular Material, ngx-toastr  
-- **Backend:** Node.js (Assumed), REST API  
-- **Database:** MongoDB / PostgreSQL (Assumed)  
-- **Authentication:** JWT  
+## Stack
 
----
+| | |
+|---|---|
+| Framework | Angular 16 (NgModules, Angular Material 16) |
+| Data | RxJS services over HTTP, JWT interceptor, guards |
+| UI | Angular Material, Bootstrap 5, ng-bootstrap, Chart.js, ngx-toastr |
+| Build | Angular CLI 16 |
+| Deploy | Vercel (static, `dist/pms/browser`) |
 
-### 📂 Project Structure
-```
-pms/
-│── src/
-│   ├── app/
-│   │   ├── core/          # Core modules & services
-│   │   ├── feature/       # Feature modules (e.g., projects, tasks, users)
-│   │   ├── shared/        # Shared components & utilities
-│   │   ├── environments/  # Environment configurations
-│── angular.json           # Angular project configuration
-│── package.json           # Dependencies & scripts
-│── README.md              # Project documentation like this
-```
+## Run locally
 
----
-
-### 📌 Installation & Setup
-#### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/YOUR-USERNAME/project-management-system.git
-cd project-management-system
-```
-
-#### 2️⃣ Install Dependencies
 ```bash
 npm install
+npm start        # http://localhost:4200
+npm run build
 ```
 
-#### 3️⃣ Run the Development Server
-```bash
-ng serve
-```
-Then open `http://localhost:4200/` in your browser.
+## Demo login
 
-#### 4️⃣ Build for Production
-```bash
-ng build --configuration production
-```
+The demo API has seeded accounts; register a new one from the sign-up page if the seeded credentials are not available.
 
----
+## Notes
 
-### 📱 Contact
-For any inquiries, reach out:  
-- **portfolio:** https://youssef-raafat-angular-portfolio.vercel.app/home
-- **Email:** se.youssefrafat@gmail.com
-- **phone:** +20 01278004938
-- **linkedin:** https://www.linkedin.com/in/youssef-raafat-695591203
-
+The backend is the public Upskilling Egypt teaching API, shared with other students. Nothing secret is stored in this repository.
