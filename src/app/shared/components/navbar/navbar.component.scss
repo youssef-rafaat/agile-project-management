@@ -70,12 +70,29 @@ header {
 
 @media (max-width: 576px) {
   .logo-container, .dropdown-container {
-    width: 50%;
+    width: auto;
+    min-width: 0;
     .logo {
-      width: 80%;
+      width: 70%;
     }
   }
 
+  .dropdown-container {
+    margin-left: auto;
+
+    // The avatar, name, email and caret together are wider than a 390px
+    // screen. Keep the avatar and caret, which still open the account menu.
+    > div {
+      gap: 0.5rem !important;
+    }
+
+    img {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  header h5,
   .email {
     display: none;
   }
