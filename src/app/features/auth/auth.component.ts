@@ -63,6 +63,8 @@ export class AuthComponent {
     const token = `eyJhbGciOiJub25lIn0.${btoa(JSON.stringify(payload))}.demo`;
     localStorage.setItem('demoMode', '1');
     localStorage.setItem('userToken', token);
+    localStorage.setItem('userName', 'Demo Manager');
+    localStorage.setItem('userEmail', 'demo@local');
     this.authService.getProfile();
     this.toast.success('Signed in to the local demo as a manager');
     this.router.navigateByUrl('/dashboard/home');
