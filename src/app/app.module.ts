@@ -8,6 +8,7 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { GlobalInterceptor } from './core/interceptors/global/global.interceptor';
+import { DemoInterceptor } from './core/interceptors/demo/demo.interceptor';
 import { LoadingInterceptor } from './core/interceptors/loading/loading.interceptor';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { DashboardRoutingModule } from './features/dashboard/dashboard-routing.module';
@@ -27,6 +28,11 @@ import { DashboardRoutingModule } from './features/dashboard/dashboard-routing.m
     DashboardRoutingModule,
   ],
   providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      multi: true,
+      useClass: DemoInterceptor
+    },
     {
       provide: HTTP_INTERCEPTORS,
       multi: true,

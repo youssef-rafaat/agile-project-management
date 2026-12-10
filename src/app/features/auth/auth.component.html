@@ -49,6 +49,13 @@
           {{error}}
           <div class="w-75 mx-auto">
             <button [disabled]="loginForm.invalid" class="button" type="submit">Login</button>
+
+          <button class="button demo-button" type="button" (click)="loginAsDemo()">
+            Explore the demo (manager)
+          </button>
+          <p class="grey-color m-0 mt-2 text-center">
+            Local demo data: projects, tasks and users, no sign-up needed.
+          </p>
           </div>
         </form>
       </div>

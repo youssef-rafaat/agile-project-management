@@ -44,6 +44,30 @@ export class AuthComponent {
     });
   }
 
+  /**
+   * Signs in to a local demo as a manager, without touching the shared API.
+   * The seeded manager account on the teaching API was deactivated upstream,
+   * so the manager screens (users, projects, task assignment) had no way in.
+   * This sets a local token and lets DemoInterceptor answer the manager
+   * endpoints with seeded data. Normal logins are untouched.
+   */
+  loginAsDemo() {
+    const payload = {
+      userId: 1,
+      userName: 'Demo Manager',
+      userEmail: 'demo@local',
+      userGroup: 'Manager',
+      role: 'Manager',
+      exp: Math.floor(Date.now() / 1000) + 86400,
+    };
+    const token = `eyJhbGciOiJub25lIn0.${btoa(JSON.stringify(payload))}.demo`;
+    localStorage.setItem('demoMode', '1');
+    localStorage.setItem('userToken', token);
+    this.authService.getProfile();
+    this.toast.success('Signed in to the local demo as a manager');
+    this.router.navigateByUrl('/dashboard/home');
+  }
+
   get email() {
     return this.loginForm.get('email');
   }
