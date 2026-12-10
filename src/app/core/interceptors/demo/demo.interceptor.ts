@@ -127,7 +127,7 @@ export class DemoInterceptor implements HttpInterceptor {
       return ok(paged(USERS));
     }
     if (url.endsWith('users/currentuser')) {
-      return ok(USERS[0]);
+      return ok({ ...USERS[0], userName: 'Demo Manager', email: 'demo@local' });
     }
 
     return next.handle(request);
